@@ -76,9 +76,16 @@ export function ScannedStands({ items, onSelect, onRemove }: Props) {
                     onClick={() => onSelect(item.code)}
                     className="min-w-0 flex-1 text-left"
                   >
-                    <p className="truncate text-[16px] font-bold tracking-[-0.01em]">
-                      {item.code}
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <p className="truncate text-[16px] font-bold tracking-[-0.01em]">
+                        {item.code}
+                      </p>
+                      {item.check?.demoStand && (
+                        <span className="shrink-0 rounded-full bg-amber/25 px-2 py-0.5 text-[11px] font-extrabold text-ink">
+                          {item.check.demoStand.standNumber}
+                        </span>
+                      )}
+                    </div>
                     <p
                       className={`mt-0.5 truncate text-[13px] ${
                         blocked ? 'text-bad' : 'text-muted'
@@ -87,9 +94,13 @@ export function ScannedStands({ items, onSelect, onRemove }: Props) {
                       {blocked
                         ? (item.check?.detail ?? 'Failed verification')
                         : state === 'written'
-                          ? 'Written to stand'
+                          ? item.check?.demoStand
+                            ? `Written · Stand ${item.check.demoStand.standNumber} (${item.check.demoStand.storeName})`
+                            : 'Written to stand'
                           : state === 'ready'
-                            ? 'Verified and ready'
+                            ? item.check?.demoStand
+                              ? `Stand ${item.check.demoStand.standNumber} · ${item.check.demoStand.storeName}`
+                              : 'Verified and ready'
                             : 'Verifying…'}
                     </p>
                   </button>

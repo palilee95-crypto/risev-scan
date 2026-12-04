@@ -34,9 +34,23 @@ export function UpNext({ items, activeCode, onSelect }: Props) {
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-chip text-ink">
                   <StandIcon size={24} />
                 </div>
-                <p className="min-w-0 flex-1 truncate text-[16px] font-bold tracking-[-0.01em]">
-                  {item.code}
-                </p>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <p className="truncate text-[16px] font-bold tracking-[-0.01em]">
+                      {item.code}
+                    </p>
+                    {item.check?.demoStand && (
+                      <span className="shrink-0 rounded-full bg-amber/25 px-2 py-0.5 text-[11px] font-extrabold text-ink">
+                        {item.check.demoStand.standNumber}
+                      </span>
+                    )}
+                  </div>
+                  {item.check?.demoStand && (
+                    <p className="truncate text-[12px] text-muted">
+                      Stand {item.check.demoStand.standNumber} · {item.check.demoStand.storeName}
+                    </p>
+                  )}
+                </div>
                 <span className="shrink-0 text-[13px] font-medium text-faint">
                   {state === 'written' ? 'Written' : state === 'blocked' ? 'Blocked' : 'Waiting'}
                 </span>

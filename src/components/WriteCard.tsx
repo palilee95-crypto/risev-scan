@@ -53,6 +53,7 @@ export function WriteCard({
   const blocked = itemState(item) === 'blocked';
   const written = phase === 'done' || itemState(item) === 'written';
   const android = support === 'supported';
+  const demo = item.check?.demoStand;
 
   // Checklist state: QR verified → open NFC Tools → confirm written.
   const step2Done = android ? phase === 'writing' || written : copied || written;
@@ -84,6 +85,21 @@ export function WriteCard({
       <p className="text-center text-[26px] font-extrabold tracking-[-0.02em]">
         {item.code}
       </p>
+      {demo && (
+        <div className="mx-4 mt-3 rounded-xl border border-amber/40 bg-amber/15 px-3.5 py-2.5 text-center">
+          <div className="flex items-center justify-center gap-2">
+            <span className="text-[20px] font-extrabold tracking-[-0.02em] text-ink">
+              Stand {demo.standNumber}
+            </span>
+            <span className="rounded-full bg-surface px-2.5 py-0.5 text-[12px] font-bold text-ink">
+              {demo.storeName}
+            </span>
+          </div>
+          <p className="mt-1 text-[12px] font-medium text-muted">
+            Match base sticker · <span className="font-mono font-bold text-ink">{demo.posPhone}</span>
+          </p>
+        </div>
+      )}
       <p className="mt-1 text-center text-[14px] text-muted">
         {blocked
           ? 'Do not write this stand'
@@ -114,7 +130,7 @@ export function WriteCard({
             produce a stand that activates nothing.
           </p>
         </div>
-      ) : (
+      ) : demo ? null : (
         <div className="mx-4 mt-4">
           <QuotaEditor
             code={item.code}
