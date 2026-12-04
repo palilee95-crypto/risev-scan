@@ -96,7 +96,7 @@ export function WriteCard({
             </span>
           </div>
           <p className="mt-1 text-[12px] font-medium text-muted">
-            Match base sticker · <span className="font-mono font-bold text-ink">{demo.posPhone}</span>
+            Match back sticker · <span className="font-mono font-bold text-ink">{demo.posPhone}</span>
           </p>
         </div>
       )}
